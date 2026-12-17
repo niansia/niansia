@@ -1,8 +1,9 @@
-"""Render the profile README pictures, drawn like niansia.com: the hero (3 languages x light/dark) and the featured
-project tiles (one per project, language and theme), as WebP with transparent corners.
+"""Render GitHub profile banners in three languages and two color schemes.
+tools/profile contains the niansia.com desk scenes, fonts and licenses.
+Copy the original covers from the site's assets/desk to tools/profile before rendering.
 
 Requires Playwright with a Chrome channel and Pillow. Run from the repository root:
-    python tools/render_readme_assets.py            hero + tiles (tile data: PROJECTS in tools/build_readmes.py)
+    python tools/render_readme_assets.py            render banners and responsive covers
     python tools/render_readme_assets.py --cards    re-render the 2:1 source pictures in assets/work/cards from diagrams
     python tools/render_readme_assets.py --lumigrid <dark input.jpg> <LumiGrid output.jpg>
 """
@@ -17,12 +18,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from playwright.async_api import async_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-from build_readmes import PROJECTS  # noqa: E402
+from build_readmes import FEATURED
 
+ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "assets" / "readme"
-TILES = README / "tiles"
 WORK = ROOT / "assets" / "work"
 CARDS = WORK / "cards"
 LANGS = ("en", "zh-TW", "zh-CN")
@@ -71,25 +70,25 @@ def webp(png: bytes, dest: Path, quality: int) -> None:
 async def render_art() -> None:
     async with async_playwright() as p:
         browser = await p.chromium.launch(channel="chrome")
-        page = await browser.new_page(viewport={"width": 1280, "height": 430}, device_scale_factor=2)
+        page = await browser.new_page(viewport={"width": 1280, "height": 430}, device_scale_factor=1.5)
         hero = (ROOT / "tools" / "readme_hero.html").as_uri()
         for lang in LANGS:
             for theme in THEMES:
                 await page.goto(f"{hero}?lang={lang}&theme={theme}")
                 await page.evaluate("document.fonts.ready")
-                await page.wait_for_timeout(500)
+                await page.locator("img").evaluate("img => img.decode()")
                 webp(await page.screenshot(omit_background=True), README / f"hero-{lang}-{theme}.webp", 86)
-        tile = (ROOT / "tools" / "readme_tile.html").as_uri()
-        page = await browser.new_page(viewport={"width": 540, "height": 452}, device_scale_factor=2)
-        for p_ in PROJECTS:
-            for lang in LANGS:
-                for theme in THEMES:
-                    await page.goto(f"{tile}?lang={lang}&theme={theme}")
-                    data = {"id": p_["id"], "name": p_["name"], "status": p_["status"], "kind": p_["kind"], "pitch": p_["pitch"][lang],
-                            "focus": p_.get("focus", "50% 50%"), "src": (ROOT / p_["src"]).as_uri()}
-                    await page.evaluate("d => render(d)", data)
-                    await page.wait_for_timeout(150)
-                    webp(await page.screenshot(omit_background=True), TILES / f"{p_['id']}-{lang}-{theme}.webp", 84)
+        # GitHub strips custom CSS. Use a picture element in the README to
+        # select the portrait layout when the text column is narrow.
+        template = (ROOT / "tools" / "readme_tile.html").as_uri()
+        for suffix, width, height in (("", 832, 364), ("-portrait", 364, 406)):
+            page = await browser.new_page(viewport={"width": width, "height": height})
+            for project in FEATURED:
+                name = project["id"]
+                await page.goto(f"{template}?id={name}")
+                await page.locator("img").evaluate("img => img.decode()")
+                dest = README / "covers" / f"{name}{suffix}.webp"
+                webp(await page.screenshot(omit_background=True), dest, 91)
         await browser.close()
 
 
@@ -115,4 +114,4 @@ if __name__ == "__main__":
         asyncio.run(render_cards())
     else:
         asyncio.run(render_art())
-        print("hero + tiles written to", README.relative_to(ROOT))
+        print("banners and covers written to", README.relative_to(ROOT))

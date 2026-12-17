@@ -1,52 +1,81 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-en-dark.webp"><img src="assets/readme/hero-en-light.webp" width="100%" alt="Niansia: M.S. student in Computer Science at NYCU, working on AI security, computer vision and vision-language models. Yuki, a cat-eared researcher, stands beside a niansia.com terminal."></picture>
+<a href="https://niansia.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-en-dark.webp"><img src="assets/readme/hero-en-light.webp" width="100%" alt="Niansia · AI security and computer vision. Yuki at her desk overlooking Taipei."></picture></a>
 
-<a href="https://niansia.com/"><b>niansia.com</b></a> &nbsp;·&nbsp; <a href="https://niansia.com/work/">Projects</a> &nbsp;·&nbsp; <a href="https://niansia.com/#research">Research</a> &nbsp;·&nbsp; <a href="https://niansia.com/blog/en/">Blog</a> &nbsp;·&nbsp; <a href="mailto:niansia930202@gmail.com">Email</a>
+<a href="https://niansia.com/"><b>niansia.com</b></a> · <a href="https://niansia.com/work/">Projects</a> · <a href="https://niansia.com/#research">Research</a> · <a href="https://niansia.com/blog/en/">Blog</a>
 
-<sub>[繁體中文](https://github.com/niansia/niansia/blob/main/README.zh-TW.md) · [简体中文](https://github.com/niansia/niansia/blob/main/README.zh-CN.md) · **English**</sub>
+[繁體中文](https://github.com/niansia/niansia/blob/main/README.zh-TW.md) · [简体中文](https://github.com/niansia/niansia/blob/main/README.zh-CN.md) · **English**
 
 </div>
 
-## About
+I’m **Niansia**, a computer science master’s student at **NYCU** in Taiwan, currently on a one-year leave. I studied computer science at **Yuan Ze University**.
 
-I studied Computer Science at **Yuan Ze University** and am an M.S. student in Computer Science at **NYCU**, on a one-year leave. I work where **AI security, computer vision and vision-language models** meet, and I like turning research questions into reproducible tools: every claim should come with the evidence to check it.
+I study **AI security, computer vision and vision-language models**. I like to turn model failures into experiments other people can reproduce. I’m preparing submissions for CVPR, ICCV and COLM 2027.
 
-- 🛡️ **AI & multimodal security** · robustness of multimodal AI · adversarial and failure-mode analysis · content integrity · auditable evaluation
-- 👁️ **Vision & multimodal intelligence** · computer vision and VLMs · multimodal reasoning and memory · evaluation under real-world uncertainty · reproducible failure analysis
+<details>
+<summary>Research interests and project notes</summary>
 
-## Now
+I’m interested in how multimodal models reason, what they remember and when they fail. I work on robustness, content integrity and evaluations that others can audit.
 
-- ✍️ Preparing submissions to CVPR, ICCV and COLM 2027.
-- ⏪ **[Zerostel](https://github.com/zerostel/zerostel)**, a flight recorder and time machine for AI coding agents, public since 5 October 2026.
-- 🚀 **[Taiwan Exam](https://github.com/niansia/taiwan-exam)**, an Agent Skill for original GSAT practice exams, public since 28 September 2026.
-- 🌙 Built **[LumiGrid](https://github.com/niansia/LumiGrid)** for NTIRE 2025 low-light enhancement: +8.1 dB over the course pipeline it started from.
-- 🐾 Running **[niansia.com](https://niansia.com/)**, a terminal-style portfolio where Yuki, a cat-eared guide, answers questions with an in-browser model.
+LumiGrid combines luminance-guided curve grids with NAFNet. It reached 24.57 dB on held-out NTIRE 2025 images, up 8.1 dB from my original course project.
+
+I released Taiwan Exam on September 28, 2026 and Zerostel on October 5, 2026.
+
+On [niansia.com](https://niansia.com/), you can ask Yuki about my work. Her model runs in your browser.
+
+</details>
 
 ## Featured projects
 
-<p align="center">
-<a href="https://github.com/zerostel/zerostel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/tiles/zerostel-en-dark.webp"><img src="assets/readme/tiles/zerostel-en-light.webp" width="32%" alt="Zerostel: Flight recorder for AI coding agents: every step logged, every change one undo away."></picture></a>
-<a href="https://github.com/niansia/taiwan-exam"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/tiles/taiwan-exam-en-dark.webp"><img src="assets/readme/tiles/taiwan-exam-en-light.webp" width="32%" alt="Taiwan Exam: An original AI-written GSAT mock exam, re-solved and typeset as two PDFs."></picture></a>
-<a href="https://github.com/niansia/LumiGrid"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/tiles/lumigrid-en-dark.webp"><img src="assets/readme/tiles/lumigrid-en-light.webp" width="32%" alt="LumiGrid: Luminance-guided curve grids + NAFNet for low light: 24.57 dB on held-out NTIRE 2025 images."></picture></a>
-<br>
-<a href="https://github.com/niansia/adversarial-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/tiles/adversarial-lab-en-dark.webp"><img src="assets/readme/tiles/adversarial-lab-en-light.webp" width="32%" alt="Adversarial Lab: FGSM and PGD attacks in your browser; adversarial training still holds 85% at ε = 0.3."></picture></a>
-<a href="https://github.com/niansia/KCrashLab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/tiles/kcrashlab-en-dark.webp"><img src="assets/readme/tiles/kcrashlab-en-light.webp" width="32%" alt="KCrashLab: Simulation-first Windows driver reliability runs that end in independently checkable evidence."></picture></a>
-<a href="https://github.com/niansia/ChromaRecover"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/tiles/chromarecover-en-dark.webp"><img src="assets/readme/tiles/chromarecover-en-light.webp" width="32%" alt="ChromaRecover: Local-first recovery of structure carried by subtle colour differences; abstains when unsure."></picture></a>
-</p>
+<div>
+  <a href="https://niansia.com/p/zerostel/"><picture>
+    <source media="(max-width: 960px)" srcset="assets/readme/covers/zerostel-portrait.webp">
+    <img align="left" width="40%" src="assets/readme/covers/zerostel.webp" alt="Zerostel · See how it works">
+  </picture></a>
+  <h3><a href="https://github.com/zerostel/zerostel">Zerostel</a></h3>
+  <p>Track an AI coding agent’s edits and undo a change with one command.</p>
+  <p><a href="https://niansia.com/p/zerostel/">See how it works →</a></p>
+  <br clear="both">
+</div>
+<div>
+  <a href="https://niansia.com/lab/lumigrid/?lang=en"><picture>
+    <source media="(max-width: 960px)" srcset="assets/readme/covers/lumigrid-portrait.webp">
+    <img align="left" width="40%" src="assets/readme/covers/lumigrid.webp" alt="LumiGrid · Compare photos">
+  </picture></a>
+  <h3><a href="https://github.com/niansia/LumiGrid">LumiGrid</a></h3>
+  <p>Recover detail in low-light photos right in your browser.</p>
+  <p><a href="https://niansia.com/lab/lumigrid/?lang=en">Compare photos →</a></p>
+  <br clear="both">
+</div>
+<div>
+  <a href="https://niansia.com/exams/"><picture>
+    <source media="(max-width: 960px)" srcset="assets/readme/covers/taiwan-exam-portrait.webp">
+    <img align="left" width="40%" src="assets/readme/covers/taiwan-exam.webp" alt="Taiwan Exam · Browse exams">
+  </picture></a>
+  <h3><a href="https://github.com/niansia/taiwan-exam">Taiwan Exam</a></h3>
+  <p>Generate a mock GSAT for Taiwan with a separate PDF of worked solutions.</p>
+  <p><a href="https://niansia.com/exams/">Browse exams →</a></p>
+  <br clear="both">
+</div>
 
-<p align="right"><a href="https://niansia.com/work/">All 12 projects and live demos →</a></p>
+### More experiments
+
+- **[Adversarial Lab](https://github.com/niansia/adversarial-lab)** · See how adversarial training changes a classifier’s predictions. [Try it ↗](https://niansia.com/lab/adversarial/?lang=en)
+- **[ChromaRecover](https://github.com/niansia/ChromaRecover)** · Reveal shapes hidden in subtle color differences, locally. [Try it ↗](https://niansia.com/lab/chromarecover/?lang=en)
+- **[KCrashLab](https://github.com/niansia/KCrashLab)** · Simulate Windows driver failures and check the evidence from each run.
+
+<p align="right"><a href="https://niansia.com/work/"><strong>All projects and demos →</strong></a></p>
 
 ## Tools & activity
 
-<p align="center"><img src="https://skillicons.dev/icons?i=python,pytorch,opencv,sklearn,cs,dotnet,react,ts,nodejs,sqlite,git&perline=11" alt="Python, PyTorch, OpenCV, scikit-learn, C#, .NET, React, TypeScript, Node.js, SQLite, Git"></p>
+`Python` `PyTorch` `OpenCV` `scikit-learn` `C#` `.NET` `TypeScript` `React` `Node.js` `SQLite` `Git`
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/niansia/niansia/output/yuki-eats-contributions-dark.svg"><img src="https://raw.githubusercontent.com/niansia/niansia/output/yuki-eats-contributions-light.svg" width="960" alt="Yuki the cat trots over my GitHub contribution calendar and eats every day that has contributions; redrawn every day."></picture></p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/niansia/niansia/output/yuki-eats-contributions-dark.svg"><img src="https://raw.githubusercontent.com/niansia/niansia/output/yuki-eats-contributions-light.svg" width="100%" alt="Yuki the cat runs across my GitHub contribution calendar, updated daily."></picture>
 
-## Let's research together
+## Get in touch
 
-If you work on **AI security, CV / VLM reasoning, trustworthy ML, reproducibility or research tooling**, I'd love to hear from you: reading papers together, reproducing a result, designing a benchmark, or turning a rough idea into a prototype that can be checked.
+Want to read a paper together, reproduce a result or build a benchmark? I’d love to hear from you.
 
-📮 **[niansia930202@gmail.com](mailto:niansia930202@gmail.com)** &nbsp;·&nbsp; I read every mail, even when I can't reply right away. `(=^･ω･^=)`
+**[niansia930202@gmail.com](mailto:niansia930202@gmail.com)** &nbsp; `(=^･ω･^=)`
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/contact-terminal-dark.svg"><img src="assets/readme/contact-terminal-light.svg" width="960" alt="A terminal types a note about research collaboration and mails it; Yuki the cat sits on the window and cheers when it arrives."></picture></p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/contact-terminal-dark.svg"><img src="assets/readme/contact-terminal-light.svg" width="100%" alt="Yuki celebrates a new message at the terminal."></picture>

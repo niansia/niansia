@@ -1,52 +1,81 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-zh-TW-dark.webp"><img src="assets/readme/hero-zh-TW-light.webp" width="100%" alt="Niansia：陽明交大資工碩士生，研究 AI 安全、電腦視覺與視覺語言模型。穿白袍的貓耳研究員 Yuki 站在 niansia.com 的終端機旁。"></picture>
+<a href="https://niansia.com/zh-tw/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-zh-TW-dark.webp"><img src="assets/readme/hero-zh-TW-light.webp" width="100%" alt="Niansia · AI 安全與電腦視覺。Yuki 坐在能看見台北 101 的書桌旁。"></picture></a>
 
-<a href="https://niansia.com/zh-tw/"><b>niansia.com</b></a> &nbsp;·&nbsp; <a href="https://niansia.com/zh-tw/work/">作品集</a> &nbsp;·&nbsp; <a href="https://niansia.com/zh-tw/#research">研究</a> &nbsp;·&nbsp; <a href="https://niansia.com/blog/zh-tw/">部落格</a> &nbsp;·&nbsp; <a href="mailto:niansia930202@gmail.com">Email</a>
+<a href="https://niansia.com/zh-tw/"><b>niansia.com</b></a> · <a href="https://niansia.com/zh-tw/work/">作品集</a> · <a href="https://niansia.com/zh-tw/#research">研究</a> · <a href="https://niansia.com/blog/zh-tw/">部落格</a>
 
-<sub>**繁體中文** · [简体中文](https://github.com/niansia/niansia/blob/main/README.zh-CN.md) · [English](https://github.com/niansia/niansia/blob/main/README.md)</sub>
+**繁體中文** · [简体中文](https://github.com/niansia/niansia/blob/main/README.zh-CN.md) · [English](https://github.com/niansia/niansia/blob/main/README.md)
 
 </div>
 
-## 關於我
+我是 **Niansia**，畢業於**元智大學資訊工程學系**，現為**陽明交通大學資訊工程碩士生**，目前休學一年。
 
-我畢業於**元智大學資訊工程學系**，現在是**陽明交通大學資訊工程碩士生**，休學一年中。研究落在 **AI 安全、電腦視覺與視覺語言模型**的交會處，也喜歡把研究問題做成可重現的工具：每一個結論，都應該附上能檢查它的證據。
+我研究 **AI 安全、電腦視覺與視覺語言模型**。遇到模型出錯時，我喜歡把它整理成別人也能重現的實驗。最近在準備投稿 CVPR、ICCV 和 COLM 2027。
 
-- 🛡️ **AI 與多模態安全** · 多模態 AI 的安全性與穩健性 · 對抗攻擊與失效模式分析 · 內容完整性與驗證 · 可信任、可稽核的評估
-- 👁️ **視覺與多模態智慧** · 電腦視覺與視覺語言模型 · 多模態推理與記憶 · 真實世界不確定性下的評估 · 可重現的失敗案例分析
+<details>
+<summary>研究方向與專案筆記</summary>
 
-## 最近在做
+我好奇多模態模型怎麼推理、記得什麼，又在什麼情況下出錯。研究也涵蓋模型穩健性、內容完整性，以及如何讓別人檢查評估過程。
 
-- ✍️ 準備投稿 CVPR、ICCV 與 COLM 2027。
-- ⏪ 2026 年 10 月 5 日公開 **[Zerostel](https://github.com/zerostel/zerostel)**：AI 寫程式工具的行車紀錄器和時光機。
-- 🚀 2026 年 9 月 28 日公開 **[Taiwan Exam](https://github.com/niansia/taiwan-exam)**：讓 AI 出原創學測模擬考的 Agent Skill。
-- 🌙 完成 **[LumiGrid](https://github.com/niansia/LumiGrid)**（NTIRE 2025 低光影像增強），比出發點的課堂作法高 8.1 dB。
-- 🐾 經營 **[niansia.com](https://niansia.com/zh-tw/)**：終端機風格的作品集，貓耳助理 Yuki 用瀏覽器裡的模型回答問題。
+LumiGrid 結合亮度引導的曲線網格與 NAFNet，在 NTIRE 2025 保留測試影像上達到 24.57 dB，比原本的課堂專案高出 8.1 dB。
 
-## 精選專案
+我在 2026 年 9 月 28 日公開 Taiwan Exam，10 月 5 日公開 Zerostel。
 
-<p align="center">
-<a href="https://github.com/zerostel/zerostel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/tiles/zerostel-zh-TW-dark.webp"><img src="assets/readme/tiles/zerostel-zh-TW-light.webp" width="32%" alt="Zerostel: AI 寫程式工具的行車紀錄器：每一步都在時間軸上，改壞了一個指令就復原。"></picture></a>
-<a href="https://github.com/niansia/taiwan-exam"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/tiles/taiwan-exam-zh-TW-dark.webp"><img src="assets/readme/tiles/taiwan-exam-zh-TW-light.webp" width="32%" alt="Taiwan Exam: 讓 AI 原創學測模擬考，不看答案重新解題驗算，交付題本與詳解兩份 PDF。"></picture></a>
-<a href="https://github.com/niansia/LumiGrid"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/tiles/lumigrid-zh-TW-dark.webp"><img src="assets/readme/tiles/lumigrid-zh-TW-light.webp" width="32%" alt="LumiGrid: 亮度引導曲線網格加 NAFNet 的低光增強，在 NTIRE 2025 保留測試圖達 24.57 dB。"></picture></a>
-<br>
-<a href="https://github.com/niansia/adversarial-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/tiles/adversarial-lab-zh-TW-dark.webp"><img src="assets/readme/tiles/adversarial-lab-zh-TW-light.webp" width="32%" alt="Adversarial Lab: 在瀏覽器裡發動 FGSM 與 PGD 攻擊：一般模型掉到 0%，對抗訓練仍守住 85%。"></picture></a>
-<a href="https://github.com/niansia/KCrashLab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/tiles/kcrashlab-zh-TW-dark.webp"><img src="assets/readme/tiles/kcrashlab-zh-TW-light.webp" width="32%" alt="KCrashLab: 模擬優先的 Windows 驅動程式可靠性實驗，最後產出可獨立驗證的證據包。"></picture></a>
-<a href="https://github.com/niansia/ChromaRecover"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/tiles/chromarecover-zh-TW-dark.webp"><img src="assets/readme/tiles/chromarecover-zh-TW-light.webp" width="32%" alt="ChromaRecover: 本機運算還原細微色差承載的空間結構，證據不足時選擇不作判定。"></picture></a>
-</p>
+想多認識我的作品，可以到 [niansia.com](https://niansia.com/zh-tw/) 找 Yuki 聊聊。她用的模型就在你的瀏覽器裡執行。
 
-<p align="right"><a href="https://niansia.com/zh-tw/work/">全部 12 個作品與互動展示 →</a></p>
+</details>
+
+## 精選作品
+
+<div>
+  <a href="https://niansia.com/p/zerostel/zh-tw/"><picture>
+    <source media="(max-width: 960px)" srcset="assets/readme/covers/zerostel-portrait.webp">
+    <img align="left" width="40%" src="assets/readme/covers/zerostel.webp" alt="Zerostel · 看看如何復原">
+  </picture></a>
+  <h3><a href="https://github.com/zerostel/zerostel">Zerostel</a></h3>
+  <p>記錄 AI 改過的程式碼，改壞了就用一行指令復原。</p>
+  <p><a href="https://niansia.com/p/zerostel/zh-tw/">看看如何復原 →</a></p>
+  <br clear="both">
+</div>
+<div>
+  <a href="https://niansia.com/lab/lumigrid/?lang=zh-TW"><picture>
+    <source media="(max-width: 960px)" srcset="assets/readme/covers/lumigrid-portrait.webp">
+    <img align="left" width="40%" src="assets/readme/covers/lumigrid.webp" alt="LumiGrid · 比較前後差異">
+  </picture></a>
+  <h3><a href="https://github.com/niansia/LumiGrid">LumiGrid</a></h3>
+  <p>找回夜景暗處的細節。拖曳分隔線，比較原圖和增亮後的影像。</p>
+  <p><a href="https://niansia.com/lab/lumigrid/?lang=zh-TW">比較前後差異 →</a></p>
+  <br clear="both">
+</div>
+<div>
+  <a href="https://niansia.com/exams/zh-tw/"><picture>
+    <source media="(max-width: 960px)" srcset="assets/readme/covers/taiwan-exam-portrait.webp">
+    <img align="left" width="40%" src="assets/readme/covers/taiwan-exam.webp" alt="Taiwan Exam · 瀏覽模擬試題">
+  </picture></a>
+  <h3><a href="https://github.com/niansia/taiwan-exam">Taiwan Exam</a></h3>
+  <p>讓 AI 出學測模擬考，遮住答案重解一遍，再輸出題本和詳解。</p>
+  <p><a href="https://niansia.com/exams/zh-tw/">瀏覽模擬試題 →</a></p>
+  <br clear="both">
+</div>
+
+### 其他實驗
+
+- **[Adversarial Lab](https://github.com/niansia/adversarial-lab)** · 在瀏覽器裡比較一般模型與對抗訓練模型的判斷。 [動手試試 ↗](https://niansia.com/lab/adversarial/?lang=zh-TW)
+- **[ChromaRecover](https://github.com/niansia/ChromaRecover)** · 在自己的裝置上，找出藏在細微色差裡的形狀。 [動手試試 ↗](https://niansia.com/lab/chromarecover/?lang=zh-TW)
+- **[KCrashLab](https://github.com/niansia/KCrashLab)** · 模擬 Windows 驅動程式故障，讓每次實驗的結果都能獨立驗證。
+
+<p align="right"><a href="https://niansia.com/zh-tw/work/"><strong>全部作品與互動展示 →</strong></a></p>
 
 ## 工具與足跡
 
-<p align="center"><img src="https://skillicons.dev/icons?i=python,pytorch,opencv,sklearn,cs,dotnet,react,ts,nodejs,sqlite,git&perline=11" alt="Python、PyTorch、OpenCV、scikit-learn、C#、.NET、React、TypeScript、Node.js、SQLite、Git"></p>
+`Python` `PyTorch` `OpenCV` `scikit-learn` `C#` `.NET` `TypeScript` `React` `Node.js` `SQLite` `Git`
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/niansia/niansia/output/yuki-eats-contributions-dark.svg"><img src="https://raw.githubusercontent.com/niansia/niansia/output/yuki-eats-contributions-light.svg" width="960" alt="Yuki 貓在我的 GitHub 貢獻月曆上小跑，把每個有貢獻的日子吃掉；每天自動更新。"></picture></p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/niansia/niansia/output/yuki-eats-contributions-dark.svg"><img src="https://raw.githubusercontent.com/niansia/niansia/output/yuki-eats-contributions-light.svg" width="100%" alt="小貓 Yuki 在每天更新的 GitHub 貢獻日曆上跑來跑去。"></picture>
 
 ## 聯絡與合作
 
-如果你也在做 **AI 安全、CV／VLM 推理、可信任機器學習、實驗重現或研究工具**，歡迎來找我聊聊喵：一起讀 paper、重現實驗、設計 benchmark，或把模糊的想法慢慢做成可以驗證的 prototype，我都很樂意參與。
+想一起讀論文、重現實驗，或設計一套評測嗎？歡迎寫信給我，我每封都會讀喵。
 
-📮 **[niansia930202@gmail.com](mailto:niansia930202@gmail.com)** &nbsp;·&nbsp; 可能沒辦法每次都馬上回覆，但每封信都會認真讀喵 `(=^･ω･^=)`
+**[niansia930202@gmail.com](mailto:niansia930202@gmail.com)** &nbsp; `(=^･ω･^=)`
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/contact-terminal-dark.svg"><img src="assets/readme/contact-terminal-light.svg" width="960" alt="終端機打出一段研究合作邀請並寄出信件，坐在視窗上的 Yuki 貓收到後開心冒出愛心。"></picture></p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/contact-terminal-dark.svg"><img src="assets/readme/contact-terminal-light.svg" width="100%" alt="終端機送出信件，Yuki 收到新訊息後冒出愛心。"></picture>
