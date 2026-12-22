@@ -68,7 +68,7 @@ On [niansia.com](https://niansia.com/), you can ask Yuki about my work. Her mode
 
 ## Tools & activity
 
-Each building is a month and each window is a day, lit if I contributed. Taipei 101 changes color with the weekday, as the real one does, and the metro below runs through the tools I use. Redrawn every night.
+Each building is a month and each window is a day, lit if I contributed. Taipei 101 changes color with the weekday, as the real one does, and the metro below runs through the tools I use. Redrawn daily.
 
 <picture>
   <source media="(max-width: 560px) and (prefers-color-scheme:dark), (min-width: 768px) and (max-width: 900px) and (prefers-color-scheme:dark)" srcset="https://raw.githubusercontent.com/niansia/niansia/output/taipei-narrow-dark.svg">

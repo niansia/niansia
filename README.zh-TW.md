@@ -68,7 +68,7 @@ LumiGrid 結合亮度引導的曲線網格與 NAFNet，在 NTIRE 2025 保留測�
 
 ## 工具與足跡
 
-一棟樓是一個月，一扇窗是一天，有貢獻的日子就亮燈。101 的燈色跟真的一樣，每天換一種；底下的捷運線是我常用的工具。這張圖每天凌晨重畫。
+一棟樓是一個月，一扇窗是一天，有貢獻的日子就亮燈。101 的燈色跟真的一樣，每天換一種；底下的捷運線是我常用的工具。這張圖每天重畫。
 
 <picture>
   <source media="(max-width: 560px) and (prefers-color-scheme:dark), (min-width: 768px) and (max-width: 900px) and (prefers-color-scheme:dark)" srcset="https://raw.githubusercontent.com/niansia/niansia/output/taipei-narrow-dark.svg">
