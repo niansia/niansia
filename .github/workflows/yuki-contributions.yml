@@ -1,6 +1,6 @@
-# Redraws the "Yuki eats my contributions" animation from the live contribution calendar every day and publishes the
-# light and dark SVGs as the only commit on the `output` branch, which the READMEs load from raw.githubusercontent.com.
-name: Yuki eats contributions
+# Redraws "Taipei by contributions" from the live contribution calendar every day and publishes the four SVGs (light
+# and dark, desktop and phone) as the only commit on the `output` branch, which the READMEs load from raw.githubusercontent.com.
+name: Taipei by contributions
 
 on:
   schedule:
@@ -9,8 +9,9 @@ on:
   push:
     branches: [main]
     paths:
-      - tools/render_yuki_svgs.py
+      - tools/render_city.py
       - assets/readme/yuki-cat/**
+      - assets/readme/fonts/**
       - .github/workflows/yuki-contributions.yml
 
 permissions:
@@ -26,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Draw the SVGs
-        run: python3 tools/render_yuki_svgs.py contributions --out dist
+        run: python3 tools/render_city.py --out dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish to the output branch
@@ -38,5 +39,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -q -m "Yuki eats the contribution calendar ($(date -u +%F))"
+          git commit -q -m "Taipei by contributions ($(date -u +%F))"
           git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output

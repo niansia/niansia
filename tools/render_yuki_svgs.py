@@ -1,27 +1,18 @@
-"""Animated SVGs for the profile READMEs, drawn like the terminal on niansia.com with Yuki's cat form.
+"""The animated contact terminal in the profile READMEs, drawn like the one on niansia.com.
 
-    python tools/render_yuki_svgs.py contributions [--data calendar.json] [--out dist]
-        Yuki trots over the last year's contribution calendar and eats every day that has contributions.
-        Without --data it asks the GitHub GraphQL API (token from $GITHUB_TOKEN, else `gh auth token`).
-        A GitHub Actions workflow (.github/workflows/yuki-contributions.yml) runs this daily and publishes
-        the two files to the `output` branch.
-    python tools/render_yuki_svgs.py contact [--out assets/readme]
-        A terminal that types a short "let's research together" note and mails it; Yuki sits on the window.
+    python tools/render_yuki_svgs.py [--out assets/readme]
+
+It types a short "let's research together" note and mails it; Yuki, in cat form, sits on the window.
+The picture under "Tools & activity" is tools/render_city.py.
 
 Standard library only. The cat frames are the generated sprite from niansia.com (assets/readme/yuki-cat/,
 exported from niansia.github.io assets/lab/yuki/cat/cat.webp); nothing here draws the character itself.
-Both commands write a light and a dark file for <picture> with prefers-color-scheme.
+Writes a light and a dark file for <picture> with prefers-color-scheme.
 """
 from __future__ import annotations
 
 import argparse
 import base64
-import datetime as dt
-import json
-import math
-import os
-import subprocess
-import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +20,7 @@ CAT = ROOT / "assets" / "readme" / "yuki-cat"
 LOGIN = "niansia"
 MONO = "'SFMono-Regular',ui-monospace,Menlo,Consolas,'Liberation Mono',monospace"
 
-# niansia.com theme tokens (styles.scss :root and [data-theme='dark']) plus the contribution scale.
+# niansia.com theme tokens (styles.scss :root and [data-theme='dark']).
 THEMES = {
     "light": {"surface": "#fdfdff", "rail": "#f5f6fb", "ink": "#262938", "muted": "#626779", "accent": "#5854b8",
               "accent2": "#c9578b", "line": "#dce0ec", "wash": "#edecfb", "green": "#387b68",
@@ -39,7 +30,6 @@ THEMES = {
              "cells": ["#242633", "#3b3768", "#5a52a8", "#8c84e6", "#b3adff"], "shadow": "#00000066"},
 }
 DOTS = [("#ed998f", "#d8877e"), ("#ecd09c", "#d9bc88"), ("#a7ccba", "#90b5a3")]
-LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
 HEART = "M0 3.2C-1.6 1.8-4 .1-4-2 -4-3.4-2.9-4.4-1.7-4.4-.9-4.4-.3-4-.0-3.4.3-4 .9-4.4 1.7-4.4 2.9-4.4 4-3.4 4-2 4 .1 1.6 1.8 0 3.2z"
 # Throat point of each cat frame in its 350x306 cell (niansia.github.io yuki-cat.js WEAR): where a bite lands, and
 # the point frames are aligned on so switching poses does not make her jump.
@@ -107,152 +97,6 @@ def svg(w: int, h: int, c: dict, defs: str, body: str, label: str) -> str:
             f'@media (prefers-reduced-motion:reduce){{.walk.b{{display:none}}}}</style>{body}</svg>')
 
 
-# ---------------------------------------------------------------- contributions
-
-def calendar(login: str) -> dict:
-    token = os.environ.get("GITHUB_TOKEN") or subprocess.run(["gh", "auth", "token"], capture_output=True, text=True).stdout.strip()
-    query = ('query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions '
-             'weeks{contributionDays{date contributionCount contributionLevel weekday}}}}}}')
-    req = urllib.request.Request("https://api.github.com/graphql", data=json.dumps({"query": query, "variables": {"login": login}}).encode(),
-                                 headers={"Authorization": f"bearer {token}", "Content-Type": "application/json", "User-Agent": "yuki-readme"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        data = json.load(r)
-    if "errors" in data:
-        raise SystemExit(f"GraphQL error: {data['errors']}")
-    return data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-
-
-def contributions(cal: dict, theme: str, today: str) -> str:
-    c = THEMES[theme]
-    W, H = 960, 336
-    pitch, cell = 15, 12
-    weeks = cal["weeks"]
-    x0 = (W - (len(weeks) * pitch - 3)) / 2
-    y0 = 134
-    days = [(ci, d) for ci, wk in enumerate(weeks) for d in wk["contributionDays"]]
-    total = cal["totalContributions"]
-    centre = lambda ci, r: (x0 + ci * pitch + cell / 2, y0 + r * pitch + cell / 2)
-    # Targets: every day with contributions, column by column, snaking down one column and up the next.
-    targets = sorted([(ci, d) for ci, d in days if d["contributionCount"] > 0], key=lambda t: (t[0], t[1]["weekday"] if t[0] % 2 == 0 else -t[1]["weekday"]))
-
-    # Timeline (seconds). The cat leaps in near the first target, trots to each one and eats it.
-    T_TYPE0, T_TYPE1 = .3, 1.5
-    first = centre(*((targets[0][0], targets[0][1]["weekday"]) if targets else (len(weeks) // 2, 3)))
-    start = (max(x0 + 20, first[0] - 70), first[1])
-    t_land = T_TYPE1 + .6
-    steps, pos, t = [], start, t_land
-    raw = []
-    for ci, d in targets:
-        p = centre(ci, d["weekday"])
-        raw.append((p, min(1.1, max(.13, math.dist(pos, p) / 230)), d))
-        pos = p
-    walk_total = sum(r[1] + .14 for r in raw)
-    squeeze = min(1.0, 15.0 / walk_total) if walk_total else 1.0      # a busy year still loops in ~25 s
-    pos = start
-    for p, dur, d in raw:
-        t_arrive = t + dur * squeeze
-        steps.append({"from": pos, "to": p, "t0": t, "t1": t_arrive, "day": d})
-        t = t_arrive + .14 * squeeze
-        pos = p
-    if not targets:   # a quiet year: she trots across and sits down
-        end = (start[0] + 200, start[1])
-        steps.append({"from": start, "to": end, "t0": t, "t1": t + 1.5, "day": None}); t += 1.5; pos = end
-    t_done = t + .1
-    t_line1 = t_done + 2.0
-    L = t_line1 + 2.6
-    t_reset = L - .7
-
-    defs, body = [], [window(W - 20, H - 20, 10, 10, c, f"{LOGIN}@home: ~/contributions", f"updated {today}")]
-    clip, line = typed("cmd", 46, 86, "yuki eat --contributions --last-year", T_TYPE0, T_TYPE1, L, L, fill=c["ink"])
-    body.append(f'<text x="30" y="86" class="t" font-size="15" fill="{c["accent"]}">$</text>'); defs.append(clip); body.append(line)
-    # month labels
-    seen = None
-    for ci, wk in enumerate(weeks):
-        m = wk["contributionDays"][0]["date"][:7]
-        if m != seen and ci < len(weeks) - 2:
-            if seen is not None or wk["contributionDays"][0]["date"][8:] <= "07":
-                body.append(f'<text x="{f(x0 + ci * pitch)}" y="{y0 - 10}" class="t" font-size="10" fill="{c["muted"]}">{dt.date.fromisoformat(m + "-01").strftime("%b")}</text>')
-            seen = m
-    # empty slots for every day, coloured cells on top for the days she will eat
-    # (full weeks as one patterned rect; the current, partial week cell by cell)
-    defs.append(f'<pattern id="emp" x="{f(x0)}" y="{y0}" width="{pitch}" height="{pitch}" patternUnits="userSpaceOnUse"><rect width="{cell}" height="{cell}" rx="2.5" fill="{c["cells"][0]}"/></pattern>')
-    full = len(weeks) - (len(weeks[-1]["contributionDays"]) < 7)
-    body.append(f'<rect x="{f(x0)}" y="{y0}" width="{full * pitch - 3}" height="{7 * pitch - 3}" fill="url(#emp)"/>')
-    body.append("".join(f'<rect x="{f(x0 + ci * pitch)}" y="{f(y0 + d["weekday"] * pitch)}" width="{cell}" height="{cell}" rx="2.5" fill="{c["cells"][0]}"/>' for ci, d in days if ci >= full))
-    hearts, eaten = [], 0
-    counter = [(0.0, f"eaten {0:>4} / {total}", "")]
-    for s in steps:
-        d = s["day"]
-        if not d:
-            continue
-        ci_x, cy = s["to"]
-        te = s["t1"]
-        lv = LEVELS.get(d["contributionLevel"], 1) or 1
-        body.append(f'<g transform="translate({f(ci_x)} {f(cy)})"><rect x="-6" y="-6" width="{cell}" height="{cell}" rx="2.5" fill="{c["cells"][lv]}">'
-                    f'<animateTransform attributeName="transform" type="scale" dur="{f(L)}s" repeatCount="indefinite" keyTimes="{kt([0, te - .05, te + .06, te + .2, t_reset, L], L)}" values="1;1;1.4;0;0;1"/></rect></g>')
-        hearts.append(f'<g transform="translate({f(ci_x)} {f(cy - 10)})"><path d="{HEART}" fill="{c["accent2"]}" opacity="0" transform="scale({1 + lv * .12:.2f})">'
-                      f'<animate attributeName="opacity" dur="{f(L)}s" repeatCount="indefinite" keyTimes="{kt([0, te, te + .08, te + .7, L], L)}" values="0;0;1;0;0"/>'
-                      f'<animateMotion dur="{f(L)}s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="{kt([0, te, te + .7, L], L)}" calcMode="linear" path="M0 0v-22"/></path></g>')
-        eaten += d["contributionCount"]
-        counter.append((te, f"eaten {eaten:>4} / {total}", f'nom! {d["date"]} +{d["contributionCount"]}'))
-    body += hearts
-
-    # the cat: outer group moves (translate), inner group faces (scale ±1); the chin of the frame sits on the target
-    CWd, CHd = 104, 90.9                      # display size of a 350x306 cat cell
-    keys, vals, faces, fkeys = [0.0, T_TYPE1, t_land], [f"{f(start[0] - 60)} {f(start[1] - 90)}"] * 2 + [f"{f(start[0])} {f(start[1])}"], [], []
-    facing = 1
-    for s in steps:
-        keys += [s["t0"], s["t1"]]
-        vals += [f"{f(s['from'][0])} {f(s['from'][1])}", f"{f(s['to'][0])} {f(s['to'][1])}"]
-        if abs(s["to"][0] - s["from"][0]) > 1:
-            facing = 1 if s["to"][0] > s["from"][0] else -1
-        faces.append((s["t0"], facing))
-    keys += [L]; vals += [vals[-1]]
-    face_k, face_v = [0.0], ["1 1"]
-    for tt, fc in faces:
-        if f"{fc} 1" != face_v[-1]:
-            face_k.append(tt); face_v.append(f"{fc} 1")
-    face_k.append(t_done); face_v.append("1 1")
-    face_k.append(L); face_v.append("1 1")
-    img = lambda name: f'<image href="{frame(name)}" x="{f(-CHIN[name][0] / 350 * CWd)}" y="{f(-CHIN[name][1] / 306 * CHd)}" width="{CWd}" height="{f(CHd)}"/>'
-    walking = (f'<g>{shown(t_land, t_done, L)}<g class="walk">{img("walkA")}</g><g class="walk b">{img("walkB")}</g></g>')
-    leaping = f'<g>{shown(0, t_land, L)}{img("leap")}</g>'
-    happy = f'<g>{shown(t_done, L, L)}{img("happy")}</g>'
-    body.append(f'<g><animateTransform attributeName="transform" type="translate" dur="{f(L)}s" repeatCount="indefinite" keyTimes="{kt(keys, L)}" values="{";".join(vals)}"/>'
-                f'<animate attributeName="opacity" dur="{f(L)}s" repeatCount="indefinite" keyTimes="{kt([0, T_TYPE1, T_TYPE1 + .15, t_reset, L - .1, L], L)}" values="0;0;1;1;0;0"/>'
-                f'<g><animateTransform attributeName="transform" type="scale" dur="{f(L)}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{kt(face_k, L)}" values="{";".join(face_v)}"/>'
-                f'{leaping}{walking}{happy}</g></g>')
-    # happy burst
-    if steps:
-        hx, hy = steps[-1]["to"]
-        for i, (dx, dy) in enumerate([(-20, -58), (0, -66), (20, -56)]):
-            body.append(f'<path d="{HEART}" fill="{c["accent2"]}" opacity="0" transform="translate({f(hx + dx)} {f(hy + dy)}) scale(1.5)">'
-                        f'<animate attributeName="opacity" dur="{f(L)}s" repeatCount="indefinite" keyTimes="{kt([0, t_done + i * .15, t_done + .2 + i * .15, t_reset, L], L)}" values="0;0;1;0;0"/></path>')
-
-    # footer: counter, last bite, progress bar, legend; then the result line
-    fy = y0 + 7 * pitch + 30
-    for i, (t0, text, bite) in enumerate(counter):
-        t1 = counter[i + 1][0] if i + 1 < len(counter) else t_reset
-        body.append(f'<g>{shown(t0, t1, L)}<text x="30" y="{fy}" class="t" font-size="13" fill="{c["ink"]}">{esc(text)}</text>'
-                    f'<text x="230" y="{fy}" class="t" font-size="13" fill="{c["accent2"]}">{esc(bite)}</text></g>')
-    bar_w = 200
-    widths = [bar_w * (int(t.split()[1]) / total if total else 0) for _, t, _ in counter]
-    body.append(f'<rect x="30" y="{fy + 10}" width="{bar_w}" height="4" rx="2" fill="{c["cells"][0]}"/>'
-                f'<rect x="30" y="{fy + 10}" width="0" height="4" rx="2" fill="{c["accent"]}"><animate attributeName="width" dur="{f(L)}s" repeatCount="indefinite" calcMode="discrete" '
-                f'keyTimes="{kt([t for t, _, _ in counter] + [t_reset, L], L)}" values="{";".join(f(v) for v in widths)};0;0"/></rect>')
-    lx = W - 40 - 5 * 15 - 70
-    ly = 85   # on the command line, out of her way
-    body.append(f'<text x="{lx}" y="{ly}" class="t" font-size="11" fill="{c["muted"]}">less</text>'
-                + "".join(f'<rect x="{lx + 34 + i * 15}" y="{ly - 10}" width="{cell}" height="{cell}" rx="2.5" fill="{col}"/>' for i, col in enumerate(c["cells"]))
-                + f'<text x="{lx + 34 + 5 * 15 + 4}" y="{ly}" class="t" font-size="11" fill="{c["muted"]}">more</text>')
-    result = f"{total} contributions in the last year, all eaten. nya~ (=^･ω･^=)" if total else "a quiet year so far. sitting here waiting for commits, nya~"
-    clip, line = typed("res", 46, fy + 44, result, t_done + .3, t_line1, L, t_reset, size=14, fill=c["green"])
-    defs.append(clip)
-    body.append(f'<text x="30" y="{fy + 44}" class="t" font-size="14" fill="{c["green"]}">{shown(t_done + .3, t_reset, L)}✓</text>{line}')
-    label = f"Yuki the cat eats {LOGIN}'s GitHub contribution calendar: {total} contributions in the last year."
-    return svg(W, H, c, "".join(defs), "".join(body), label)
-
-
 # ---------------------------------------------------------------- contact
 
 def contact(theme: str) -> str:
@@ -304,29 +148,13 @@ def contact(theme: str) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=["contributions", "contact"])
-    ap.add_argument("--data", help="contribution calendar JSON (the GraphQL contributionCalendar object or a full response)")
-    ap.add_argument("--out", help="output folder")
-    ap.add_argument("--login", default=LOGIN)
-    a = ap.parse_args()
-    if a.what == "contributions":
-        if a.data:
-            raw = json.loads(Path(a.data).read_text(encoding="utf-8"))
-            cal = raw.get("data", {}).get("user", {}).get("contributionsCollection", {}).get("contributionCalendar", raw)
-        else:
-            cal = calendar(a.login)
-        out = Path(a.out or ROOT / "dist")
-        today = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date().isoformat()
-        render = lambda theme: contributions(cal, theme, today)
-        name = "yuki-eats-contributions"
-    else:
-        out = Path(a.out or ROOT / "assets" / "readme")
-        render, name = contact, "contact-terminal"
+    ap.add_argument("--out", help="output folder", default=ROOT / "assets" / "readme", type=Path)
+    out = ap.parse_args().out
     out.mkdir(parents=True, exist_ok=True)
     for theme in THEMES:
-        p = out / f"{name}-{theme}.svg"
-        p.write_text(render(theme), encoding="utf-8")
-        print("wrote", p.relative_to(ROOT) if p.is_relative_to(ROOT) else p, f"{p.stat().st_size // 1024} KB")
+        p = out / f"contact-terminal-{theme}.svg"
+        p.write_text(contact(theme), encoding="utf-8")
+        print("wrote", p, f"{p.stat().st_size // 1024} KB")
 
 
 if __name__ == "__main__":

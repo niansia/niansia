@@ -1,7 +1,8 @@
 """Generate all profile READMEs with python tools/build_readmes.py.
 
-The banner renderer is tools/render_readme_assets.py. The daily contribution
-animation and the contact illustration come from tools/render_yuki_svgs.py.
+The banner renderer is tools/render_readme_assets.py. The daily "Taipei by
+contributions" animation is tools/render_city.py and the contact terminal is
+tools/render_yuki_svgs.py.
 """
 
 from __future__ import annotations
@@ -9,10 +10,15 @@ from __future__ import annotations
 from html import escape
 from pathlib import Path
 
+from render_city import LINES
+
 ROOT = Path(__file__).resolve().parents[1]
 EMAIL = "niansia930202@gmail.com"
 REPO = "https://github.com/niansia/niansia/blob/main"
-CONTRIB = "https://raw.githubusercontent.com/niansia/niansia/output/yuki-eats-contributions"
+CITY = "https://raw.githubusercontent.com/niansia/niansia/output/taipei"
+# Where GitHub's text column is too narrow for the desktop picture: phones, and
+# tablets that already show the profile sidebar.
+NARROW = ("(max-width: 560px)", "(min-width: 768px) and (max-width: 900px)")
 FILES = {"en": "README.md", "zh-TW": "README.zh-TW.md", "zh-CN": "README.zh-CN.md"}
 LANGUAGES = {"zh-TW": "繁體中文", "zh-CN": "简体中文", "en": "English"}
 BASE = "https://niansia.com/"
@@ -68,7 +74,8 @@ T = {
         "released": "I released Taiwan Exam on September 28, 2026 and Zerostel on October 5, 2026.",
         "yuki": "On [niansia.com]({site}), you can ask Yuki about my work. Her model runs in your browser.",
         "tools": "Tools & activity",
-        "lab": "Yuki the cat runs across my GitHub contribution calendar, updated daily.",
+        "city": "Taipei drawn from my GitHub contributions. Each building is a month, each window is a day, and Yuki the white cat hops across the roofs as the lights come on. The metro map below shows my tools: {tools}.",
+        "key": "Each building is a month and each window is a day, lit if I contributed. Taipei 101 changes color with the weekday, as the real one does, and the metro below runs through the tools I use. Redrawn every night.",
         "contact": "Get in touch",
         "invite": "Want to read a paper together, reproduce a result or build a benchmark? I’d love to hear from you.",
         "signal": "Yuki celebrates a new message at the terminal.",
@@ -85,7 +92,8 @@ T = {
         "released": "我在 2026 年 9 月 28 日公開 Taiwan Exam，10 月 5 日公開 Zerostel。",
         "yuki": "想多認識我的作品，可以到 [niansia.com]({site}) 找 Yuki 聊聊。她用的模型就在你的瀏覽器裡執行。",
         "tools": "工具與足跡",
-        "lab": "小貓 Yuki 在每天更新的 GitHub 貢獻日曆上跑來跑去。",
+        "city": "用我的 GitHub 貢獻畫成的台北。一棟樓是一個月，一扇窗是一天，白貓 Yuki 在屋頂間跳躍，燈一扇扇亮起。下方的捷運路線圖是我用的工具：{tools}。",
+        "key": "一棟樓是一個月，一扇窗是一天，有貢獻的日子就亮燈。101 的燈色跟真的一樣，每天換一種；底下的捷運線是我常用的工具。這張圖每天凌晨重畫。",
         "contact": "聯絡與合作",
         "invite": "想一起讀論文、重現實驗，或設計一套評測嗎？歡迎寫信給我，我每封都會讀喵。",
         "signal": "終端機送出信件，Yuki 收到新訊息後冒出愛心。",
@@ -102,7 +110,8 @@ T = {
         "released": "我在 2026 年 9 月 28 日公开发布了 Taiwan Exam，10 月 5 日发布了 Zerostel。",
         "yuki": "想进一步了解我的作品，可以到 [niansia.com]({site}) 找 Yuki 聊聊。她用的模型就在你的浏览器里运行。",
         "tools": "工具与足迹",
-        "lab": "小猫 Yuki 在每天更新的 GitHub 贡献日历上跑来跑去。",
+        "city": "用我的 GitHub 贡献画成的台北。一栋楼是一个月，一扇窗是一天，白猫 Yuki 在屋顶间跳跃，灯一扇扇亮起。下方的地铁线路图是我用的工具：{tools}。",
+        "key": "一栋楼是一个月，一扇窗是一天，有贡献的日子就会亮灯。101 的灯色跟真的一样，每天换一种；下面的地铁线是我常用的工具。这张图每天凌晨重画。",
         "contact": "联系与合作",
         "invite": "想一起读论文、复现实验，或设计一套评测吗？欢迎写信给我，我每封都会读喵。",
         "signal": "终端发出邮件，Yuki 收到新消息后冒出爱心。",
@@ -113,6 +122,20 @@ T = {
 def picture(light: str, dark: str, alt: str) -> str:
     return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{dark}">'
             f'<img src="{light}" width="100%" alt="{escape(alt)}"></picture>')
+
+
+def city_picture(alt: str) -> str:
+    # For visitors who fixed GitHub to one theme, its <themed-picture> script turns
+    # every source containing "prefers-color-scheme: dark" into always or never,
+    # dropping any width condition. Written without the space, the phone source is
+    # left alone; with it, desktops on the dark theme would get the phone picture.
+    dark = ", ".join(f"{size} and (prefers-color-scheme:dark)" for size in NARROW)
+    return f"""<picture>
+  <source media="{dark}" srcset="{CITY}-narrow-dark.svg">
+  <source media="{", ".join(NARROW)}" srcset="{CITY}-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="{CITY}-dark.svg">
+  <img src="{CITY}-light.svg" width="100%" alt="{escape(alt)}">
+</picture>"""
 
 
 def project_row(project: dict, lang: str, suffix: str) -> str:
@@ -150,6 +173,7 @@ def build(lang: str) -> str:
             line += f" [{c['demo']} ↗]({BASE}lab/{project['demo']}/?lang={lang})"
         more.append(line)
     links = "\n".join(more)
+    tools = (", " if lang == "en" else "、").join([stop for _, stops in LINES for stop in stops] + ["Git"])
     return f"""<div align="center">
 
 <a href="{site}">{hero}</a>
@@ -189,9 +213,9 @@ def build(lang: str) -> str:
 
 ## {c["tools"]}
 
-`Python` `PyTorch` `OpenCV` `scikit-learn` `C#` `.NET` `TypeScript` `React` `Node.js` `SQLite` `Git`
+{c["key"]}
 
-{picture(CONTRIB + "-light.svg", CONTRIB + "-dark.svg", c["lab"])}
+{city_picture(c["city"].format(tools=tools))}
 
 ## {c["contact"]}
 

@@ -68,9 +68,14 @@ LumiGrid 结合亮度引导的曲线网格和 NAFNet，在 NTIRE 2025 留出测�
 
 ## 工具与足迹
 
-`Python` `PyTorch` `OpenCV` `scikit-learn` `C#` `.NET` `TypeScript` `React` `Node.js` `SQLite` `Git`
+一栋楼是一个月，一扇窗是一天，有贡献的日子就会亮灯。101 的灯色跟真的一样，每天换一种；下面的地铁线是我常用的工具。这张图每天凌晨重画。
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/niansia/niansia/output/yuki-eats-contributions-dark.svg"><img src="https://raw.githubusercontent.com/niansia/niansia/output/yuki-eats-contributions-light.svg" width="100%" alt="小猫 Yuki 在每天更新的 GitHub 贡献日历上跑来跑去。"></picture>
+<picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme:dark), (min-width: 768px) and (max-width: 900px) and (prefers-color-scheme:dark)" srcset="https://raw.githubusercontent.com/niansia/niansia/output/taipei-narrow-dark.svg">
+  <source media="(max-width: 560px), (min-width: 768px) and (max-width: 900px)" srcset="https://raw.githubusercontent.com/niansia/niansia/output/taipei-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/niansia/niansia/output/taipei-dark.svg">
+  <img src="https://raw.githubusercontent.com/niansia/niansia/output/taipei-light.svg" width="100%" alt="用我的 GitHub 贡献画成的台北。一栋楼是一个月，一扇窗是一天，白猫 Yuki 在屋顶间跳跃，灯一扇扇亮起。下方的地铁线路图是我用的工具：Python、PyTorch、OpenCV、scikit-learn、TypeScript、React、Node.js、SQLite、C#、.NET、Git。">
+</picture>
 
 ## 联系与合作
 

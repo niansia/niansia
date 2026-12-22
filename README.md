@@ -68,9 +68,14 @@ On [niansia.com](https://niansia.com/), you can ask Yuki about my work. Her mode
 
 ## Tools & activity
 
-`Python` `PyTorch` `OpenCV` `scikit-learn` `C#` `.NET` `TypeScript` `React` `Node.js` `SQLite` `Git`
+Each building is a month and each window is a day, lit if I contributed. Taipei 101 changes color with the weekday, as the real one does, and the metro below runs through the tools I use. Redrawn every night.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/niansia/niansia/output/yuki-eats-contributions-dark.svg"><img src="https://raw.githubusercontent.com/niansia/niansia/output/yuki-eats-contributions-light.svg" width="100%" alt="Yuki the cat runs across my GitHub contribution calendar, updated daily."></picture>
+<picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme:dark), (min-width: 768px) and (max-width: 900px) and (prefers-color-scheme:dark)" srcset="https://raw.githubusercontent.com/niansia/niansia/output/taipei-narrow-dark.svg">
+  <source media="(max-width: 560px), (min-width: 768px) and (max-width: 900px)" srcset="https://raw.githubusercontent.com/niansia/niansia/output/taipei-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/niansia/niansia/output/taipei-dark.svg">
+  <img src="https://raw.githubusercontent.com/niansia/niansia/output/taipei-light.svg" width="100%" alt="Taipei drawn from my GitHub contributions. Each building is a month, each window is a day, and Yuki the white cat hops across the roofs as the lights come on. The metro map below shows my tools: Python, PyTorch, OpenCV, scikit-learn, TypeScript, React, Node.js, SQLite, C#, .NET, Git.">
+</picture>
 
 ## Get in touch
 
