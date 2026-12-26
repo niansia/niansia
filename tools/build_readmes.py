@@ -1,12 +1,13 @@
 """Generate all profile READMEs with python tools/build_readmes.py.
 
-The banner renderer is tools/render_readme_assets.py. The daily "Taipei by
+The banner is tools/render_hero.py, with labels from tools/attack_hero.py. The daily "Taipei by
 contributions" animation is tools/render_city.py and the contact terminal is
 tools/render_yuki_svgs.py.
 """
 
 from __future__ import annotations
 
+import re
 from html import escape
 from pathlib import Path
 
@@ -15,6 +16,7 @@ from render_city import LINES
 ROOT = Path(__file__).resolve().parents[1]
 EMAIL = "niansia930202@gmail.com"
 REPO = "https://github.com/niansia/niansia/blob/main"
+CODE = f"{REPO}/tools/attack_hero.py"
 CITY = "https://raw.githubusercontent.com/niansia/niansia/output/taipei"
 # Where GitHub's text column is too narrow for the desktop picture: phones, and
 # tablets that already show the profile sidebar.
@@ -63,7 +65,8 @@ MORE = [
 
 T = {
     "en": {
-        "alt": "Niansia · AI security and computer vision. Yuki at her desk overlooking Taipei.",
+        "alt": "Niansia · AI security and computer vision. Yuki sits at her desk above Taipei while a detector labels the scene. After a faint perturbation the same picture gets different labels: the laptop becomes a pizza and Yuki a cat.",
+        "real": "These labels are real. A Faster R-CNN read this picture twice, the second time with noise that changes no color value by more than 2 out of 255. [See the attack]({code})",
         "nav": ["Projects", "Research", "Blog"],
         "about": "I’m **Niansia**, a computer science master’s student at **NYCU** in Taiwan, currently on a one-year leave. I studied computer science at **Yuan Ze University**.",
         "focus": "I study **AI security, computer vision and vision-language models**. I like to turn model failures into experiments other people can reproduce. I’m preparing submissions for CVPR, ICCV and COLM 2027.",
@@ -81,7 +84,8 @@ T = {
         "signal": "Yuki celebrates a new message at the terminal.",
     },
     "zh-TW": {
-        "alt": "Niansia · AI 安全與電腦視覺。Yuki 坐在能看見台北 101 的書桌旁。",
+        "alt": "Niansia · AI 安全與電腦視覺。Yuki 坐在能看見台北 101 的書桌旁，物件偵測模型替畫面貼上標籤；加上極淡的擾動後，同一張圖的標籤全變了：筆電成了披薩，Yuki 成了貓。",
+        "real": "標籤都是真的：同一個 Faster R-CNN 看了這張圖兩次，第二次加了雜訊，0 到 255 的色值，每個最多只差 2。[看看怎麼騙的]({code})",
         "nav": ["作品集", "研究", "部落格"],
         "about": "我是 **Niansia**，畢業於**元智大學資訊工程學系**，現為**陽明交通大學資訊工程碩士生**，目前休學一年。",
         "focus": "我研究 **AI 安全、電腦視覺與視覺語言模型**。遇到模型出錯時，我喜歡把它整理成別人也能重現的實驗。最近在準備投稿 CVPR、ICCV 和 COLM 2027。",
@@ -99,7 +103,8 @@ T = {
         "signal": "終端機送出信件，Yuki 收到新訊息後冒出愛心。",
     },
     "zh-CN": {
-        "alt": "Niansia · AI 安全与计算机视觉。Yuki 坐在能看见台北 101 的书桌旁。",
+        "alt": "Niansia · AI 安全与计算机视觉。Yuki 坐在能看见台北 101 的书桌旁，目标检测模型给画面贴上标签；加上极淡的扰动后，同一张图的标签全变了：笔记本电脑成了披萨，Yuki 成了猫。",
+        "real": "标签都是真的：同一个 Faster R-CNN 看了这张图两次，第二次加了噪声，0 到 255 的色值，每个最多只差 2。[看看怎么骗的]({code})",
         "nav": ["作品集", "研究", "博客"],
         "about": "我是 **Niansia**，毕业于**元智大学资讯工程学系**，现为**阳明交通大学资讯工程硕士生**，目前休学一年。",
         "focus": "我研究 **AI 安全、计算机视觉与视觉语言模型**。遇到模型出错时，我喜欢把它整理成别人也能复现的实验。最近在准备投稿 CVPR、ICCV 和 COLM 2027。",
@@ -124,18 +129,24 @@ def picture(light: str, dark: str, alt: str) -> str:
             f'<img src="{light}" width="100%" alt="{escape(alt)}"></picture>')
 
 
-def city_picture(alt: str) -> str:
+def responsive(base: str, alt: str) -> str:
+    """<base>-{light,dark}.svg, or <base>-narrow-{light,dark}.svg in a narrow column."""
     # For visitors who fixed GitHub to one theme, its <themed-picture> script turns
     # every source containing "prefers-color-scheme: dark" into always or never,
     # dropping any width condition. Written without the space, the phone source is
     # left alone; with it, desktops on the dark theme would get the phone picture.
     dark = ", ".join(f"{size} and (prefers-color-scheme:dark)" for size in NARROW)
     return f"""<picture>
-  <source media="{dark}" srcset="{CITY}-narrow-dark.svg">
-  <source media="{", ".join(NARROW)}" srcset="{CITY}-narrow-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="{CITY}-dark.svg">
-  <img src="{CITY}-light.svg" width="100%" alt="{escape(alt)}">
+  <source media="{dark}" srcset="{base}-narrow-dark.svg">
+  <source media="{", ".join(NARROW)}" srcset="{base}-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="{base}-dark.svg">
+  <img src="{base}-light.svg" width="100%" alt="{escape(alt)}">
 </picture>"""
+
+
+def link(s: str) -> str:
+    """The one Markdown link of a sentence as HTML, for use inside HTML tags."""
+    return re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', s)
 
 
 def project_row(project: dict, lang: str, suffix: str) -> str:
@@ -158,7 +169,7 @@ def build(lang: str) -> str:
     c = T[lang]
     suffix = "" if lang == "en" else f"{lang.lower()}/"
     site = BASE + suffix
-    hero = picture(f"assets/readme/hero-{lang}-light.webp", f"assets/readme/hero-{lang}-dark.webp", c["alt"])
+    hero = responsive(f"assets/readme/hero/hero-{lang}", c["alt"])
     urls = [f"{site}work/", f"{site}#research", f"{BASE}blog/{lang.lower()}/"]
     nav = " · ".join(f'<a href="{url}">{name}</a>' for name, url in zip(c["nav"], urls))
     languages = " · ".join(
@@ -177,6 +188,8 @@ def build(lang: str) -> str:
     return f"""<div align="center">
 
 <a href="{site}">{hero}</a>
+
+<sub>{link(c["real"].format(code=CODE))}</sub>
 
 <a href="{site}"><b>niansia.com</b></a> · {nav}
 
@@ -215,7 +228,7 @@ def build(lang: str) -> str:
 
 {c["key"]}
 
-{city_picture(c["city"].format(tools=tools))}
+{responsive(CITY, c["city"].format(tools=tools))}
 
 ## {c["contact"]}
 

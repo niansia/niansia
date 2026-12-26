@@ -1,6 +1,13 @@
 <div align="center">
 
-<a href="https://niansia.com/zh-cn/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-zh-CN-dark.webp"><img src="assets/readme/hero-zh-CN-light.webp" width="100%" alt="Niansia · AI 安全与计算机视觉。Yuki 坐在能看见台北 101 的书桌旁。"></picture></a>
+<a href="https://niansia.com/zh-cn/"><picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme:dark), (min-width: 768px) and (max-width: 900px) and (prefers-color-scheme:dark)" srcset="assets/readme/hero/hero-zh-CN-narrow-dark.svg">
+  <source media="(max-width: 560px), (min-width: 768px) and (max-width: 900px)" srcset="assets/readme/hero/hero-zh-CN-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero/hero-zh-CN-dark.svg">
+  <img src="assets/readme/hero/hero-zh-CN-light.svg" width="100%" alt="Niansia · AI 安全与计算机视觉。Yuki 坐在能看见台北 101 的书桌旁，目标检测模型给画面贴上标签；加上极淡的扰动后，同一张图的标签全变了：笔记本电脑成了披萨，Yuki 成了猫。">
+</picture></a>
+
+<sub>标签都是真的：同一个 Faster R-CNN 看了这张图两次，第二次加了噪声，0 到 255 的色值，每个最多只差 2。<a href="https://github.com/niansia/niansia/blob/main/tools/attack_hero.py">看看怎么骗的</a></sub>
 
 <a href="https://niansia.com/zh-cn/"><b>niansia.com</b></a> · <a href="https://niansia.com/zh-cn/work/">作品集</a> · <a href="https://niansia.com/zh-cn/#research">研究</a> · <a href="https://niansia.com/blog/zh-cn/">博客</a>
 

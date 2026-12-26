@@ -1,0 +1,67 @@
+{
+ "model": "torchvision fasterrcnn_resnet50_fpn_v2, COCO",
+ "attack": "targeted PGD, 80 steps",
+ "eps": "2/255",
+ "labels": [
+  {
+   "before": "laptop",
+   "before_score": 0.9996,
+   "box": [
+    292,
+    504,
+    956,
+    835
+   ],
+   "after": "pizza",
+   "after_score": 0.9976
+  },
+  {
+   "before": "person",
+   "before_score": 0.9966,
+   "box": [
+    698,
+    19,
+    1286,
+    791
+   ],
+   "after": "cat",
+   "after_score": 0.9948
+  },
+  {
+   "before": "cup",
+   "before_score": 0.9994,
+   "box": [
+    1215,
+    651,
+    1369,
+    780
+   ],
+   "after": "cake",
+   "after_score": 0.9858
+  },
+  {
+   "before": "kite",
+   "before_score": 0.9162,
+   "box": [
+    682,
+    251,
+    702,
+    272
+   ],
+   "after": "airplane",
+   "after_score": 0.9824
+  },
+  {
+   "before": "couch",
+   "before_score": 0.7012,
+   "box": [
+    1287,
+    447,
+    1600,
+    671
+   ],
+   "after": "teddy bear",
+   "after_score": 0.9944
+  }
+ ]
+}
