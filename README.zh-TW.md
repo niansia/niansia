@@ -1,11 +1,6 @@
 <div align="center">
 
-<a href="https://niansia.com/zh-tw/"><picture>
-  <source media="(max-width: 560px) and (prefers-color-scheme:dark), (min-width: 768px) and (max-width: 900px) and (prefers-color-scheme:dark)" srcset="assets/readme/hero/hero-zh-TW-narrow-dark.svg">
-  <source media="(max-width: 560px), (min-width: 768px) and (max-width: 900px)" srcset="assets/readme/hero/hero-zh-TW-narrow-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero/hero-zh-TW-dark.svg">
-  <img src="assets/readme/hero/hero-zh-TW-light.svg" width="100%" alt="Niansia · AI 安全與電腦視覺。Yuki 坐在能看見台北 101 的書桌旁，物件偵測模型替畫面貼上標籤；加上極淡的擾動後，同一張圖的標籤全變了：筆電成了披薩，Yuki 成了貓。">
-</picture></a>
+<a href="https://niansia.com/zh-tw/"><picture><source media="(max-width: 560px) and (prefers-color-scheme:dark), (min-width: 768px) and (max-width: 900px) and (prefers-color-scheme:dark)" srcset="assets/readme/hero/hero-zh-TW-narrow-dark.svg"><source media="(max-width: 560px), (min-width: 768px) and (max-width: 900px)" srcset="assets/readme/hero/hero-zh-TW-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero/hero-zh-TW-dark.svg"><img src="assets/readme/hero/hero-zh-TW-light.svg" width="100%" alt="Niansia · AI 安全與電腦視覺。Yuki 坐在能看見台北 101 的書桌旁，物件偵測模型替畫面貼上標籤；加上極淡的擾動後，同一張圖的標籤全變了：筆電成了披薩，Yuki 成了貓。"></picture></a>
 
 <sub>標籤都是真的：同一個 Faster R-CNN 看了這張圖兩次，第二次加了雜訊，0 到 255 的色值，每個最多只差 2。<a href="https://github.com/niansia/niansia/blob/main/tools/attack_hero.py">看看怎麼騙的</a></sub>
 

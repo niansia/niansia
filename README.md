@@ -1,11 +1,6 @@
 <div align="center">
 
-<a href="https://niansia.com/"><picture>
-  <source media="(max-width: 560px) and (prefers-color-scheme:dark), (min-width: 768px) and (max-width: 900px) and (prefers-color-scheme:dark)" srcset="assets/readme/hero/hero-en-narrow-dark.svg">
-  <source media="(max-width: 560px), (min-width: 768px) and (max-width: 900px)" srcset="assets/readme/hero/hero-en-narrow-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero/hero-en-dark.svg">
-  <img src="assets/readme/hero/hero-en-light.svg" width="100%" alt="Niansia · AI security and computer vision. Yuki sits at her desk above Taipei while a detector labels the scene. After a faint perturbation the same picture gets different labels: the laptop becomes a pizza and Yuki a cat.">
-</picture></a>
+<a href="https://niansia.com/"><picture><source media="(max-width: 560px) and (prefers-color-scheme:dark), (min-width: 768px) and (max-width: 900px) and (prefers-color-scheme:dark)" srcset="assets/readme/hero/hero-en-narrow-dark.svg"><source media="(max-width: 560px), (min-width: 768px) and (max-width: 900px)" srcset="assets/readme/hero/hero-en-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero/hero-en-dark.svg"><img src="assets/readme/hero/hero-en-light.svg" width="100%" alt="Niansia · AI security and computer vision. Yuki sits at her desk above Taipei while a detector labels the scene. After a faint perturbation the same picture gets different labels: the laptop becomes a pizza and Yuki a cat."></picture></a>
 
 <sub>These labels are real. A Faster R-CNN read this picture twice, the second time with noise that changes no color value by more than 2 out of 255. <a href="https://github.com/niansia/niansia/blob/main/tools/attack_hero.py">See the attack</a></sub>
 

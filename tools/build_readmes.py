@@ -169,7 +169,8 @@ def build(lang: str) -> str:
     c = T[lang]
     suffix = "" if lang == "en" else f"{lang.lower()}/"
     site = BASE + suffix
-    hero = responsive(f"assets/readme/hero/hero-{lang}", c["alt"])
+    # On one line: GitHub starts a new block at a line that begins with <source>, which would cut the link in two.
+    hero = responsive(f"assets/readme/hero/hero-{lang}", c["alt"]).replace("\n", "").replace("  <", "<")
     urls = [f"{site}work/", f"{site}#research", f"{BASE}blog/{lang.lower()}/"]
     nav = " · ".join(f'<a href="{url}">{name}</a>' for name, url in zip(c["nav"], urls))
     languages = " · ".join(
