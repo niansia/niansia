@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>bricks</title>
+<style>@font-face{font-family:Nunito;src:url(/profile/nunito.woff2);font-weight:200 1000}@font-face{font-family:Mono;src:url(/profile/jetbrains-mono.woff2);font-weight:100 800}body{margin:0;background:#555;font-family:Nunito}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<b style="font:900 20px Nunito">.</b><b style="font:700 20px Mono">.</b>
+<script type="module">
+window.ready=(async()=>{const o=Object.fromEntries(new URLSearchParams(location.search));await Promise.all([document.fonts.load('900 20px Nunito'),document.fonts.load('700 20px Mono')]);const m=await import('/'+o.scene+'.js');window.shot=await m.default(o);return{w:shot.studio.w,h:shot.studio.h,length:shot.length,fps:shot.studio.fps}})();
+window.send=async(i,url)=>{const px=shot.render(i/shot.studio.fps);await fetch(url,{method:'POST',body:px})};
+</script>

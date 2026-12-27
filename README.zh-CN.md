@@ -1,8 +1,6 @@
 <div align="center">
 
-<a href="https://niansia.com/zh-cn/"><picture><source media="(max-width: 560px) and (prefers-color-scheme:dark), (min-width: 768px) and (max-width: 900px) and (prefers-color-scheme:dark)" srcset="assets/readme/hero/hero-zh-CN-narrow-dark.svg"><source media="(max-width: 560px), (min-width: 768px) and (max-width: 900px)" srcset="assets/readme/hero/hero-zh-CN-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero/hero-zh-CN-dark.svg"><img src="assets/readme/hero/hero-zh-CN-light.svg" width="100%" alt="Niansia · AI 安全与计算机视觉。Yuki 坐在能看见台北 101 的书桌旁，目标检测模型给画面贴上标签；加上极淡的扰动后，同一张图的标签全变了：笔记本电脑成了披萨，Yuki 成了猫。"></picture></a>
-
-<sub>标签都是真的：同一个 Faster R-CNN 看了这张图两次，第二次加了噪声，0 到 255 的色值，每个最多只差 2。<a href="https://github.com/niansia/niansia/blob/main/tools/attack_hero.py">看看怎么骗的</a></sub>
+<a href="https://niansia.com/zh-cn/"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 560px) and (prefers-color-scheme:dark)" srcset="assets/readme/bricks/hero-narrow-dark.webp"><source media="(prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 900px) and (prefers-color-scheme:dark)" srcset="assets/readme/bricks/hero-narrow-dark.webp"><source media="(prefers-reduced-motion: reduce) and (max-width: 560px)" srcset="assets/readme/bricks/hero-narrow-light.webp"><source media="(prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 900px)" srcset="assets/readme/bricks/hero-narrow-light.webp"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme:dark)" srcset="assets/readme/bricks/hero-wide-dark.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/bricks/hero-wide-light.webp"><source type="image/avif" media="(max-width: 560px) and (prefers-color-scheme:dark), (min-width: 768px) and (max-width: 900px) and (prefers-color-scheme:dark)" srcset="assets/readme/bricks/hero-narrow-dark.avif"><source type="image/avif" media="(max-width: 560px), (min-width: 768px) and (max-width: 900px)" srcset="assets/readme/bricks/hero-narrow-light.avif"><source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/readme/bricks/hero-wide-dark.avif"><source type="image/avif" srcset="assets/readme/bricks/hero-wide-light.avif"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/bricks/hero-wide-dark.webp"><img src="assets/readme/bricks/hero-wide-light.webp" width="100%" alt="Niansia · AI 安全与计算机视觉。两万多块积木拼成的 Yuki 坐在能看见台北 101 的书桌旁；积木散开卷成漩涡，变成一只喵喵叫的白猫，再拼回原来的画面。"></picture></a>
 
 <a href="https://niansia.com/zh-cn/"><b>niansia.com</b></a> · <a href="https://niansia.com/zh-cn/work/">作品集</a> · <a href="https://niansia.com/zh-cn/#research">研究</a> · <a href="https://niansia.com/blog/zh-cn/">博客</a>
 
@@ -12,7 +10,7 @@
 
 我是 **Niansia**，毕业于**元智大学资讯工程学系**，现为**阳明交通大学资讯工程硕士生**，目前休学一年。
 
-我研究 **AI 安全、计算机视觉与视觉语言模型**。遇到模型出错时，我喜欢把它整理成别人也能复现的实验。最近在准备投稿 CVPR、ICCV 和 COLM 2027。
+我研究 **AI 安全、计算机视觉与视觉语言模型**。遇到模型出错时，我喜欢把它整理成别人也能复现的实验。打算投稿 ICCV 和 COLM 2027。
 
 <details>
 <summary>研究方向与项目笔记</summary>
@@ -27,44 +25,34 @@ LumiGrid 结合亮度引导的曲线网格和 NAFNet，在 NTIRE 2025 留出测�
 
 </details>
 
-## 精选作品
+## 作品
 
-<div>
-  <a href="https://niansia.com/p/zerostel/zh-cn/"><picture>
-    <source media="(max-width: 960px)" srcset="assets/readme/covers/zerostel-portrait.webp">
-    <img align="left" width="40%" src="assets/readme/covers/zerostel.webp" alt="Zerostel · 看看如何恢复">
-  </picture></a>
-  <h3><a href="https://github.com/zerostel/zerostel">Zerostel</a></h3>
-  <p>记录 AI 对代码的修改，改错了就用一条命令恢复。</p>
-  <p><a href="https://niansia.com/p/zerostel/zh-cn/">看看如何恢复 →</a></p>
-  <br clear="both">
-</div>
-<div>
-  <a href="https://niansia.com/lab/lumigrid/?lang=zh-CN"><picture>
-    <source media="(max-width: 960px)" srcset="assets/readme/covers/lumigrid-portrait.webp">
-    <img align="left" width="40%" src="assets/readme/covers/lumigrid.webp" alt="LumiGrid · 对比处理效果">
-  </picture></a>
-  <h3><a href="https://github.com/niansia/LumiGrid">LumiGrid</a></h3>
-  <p>找回夜景暗处的细节。拖动分隔线，对比原图和提亮后的图像。</p>
-  <p><a href="https://niansia.com/lab/lumigrid/?lang=zh-CN">对比处理效果 →</a></p>
-  <br clear="both">
-</div>
-<div>
-  <a href="https://niansia.com/exams/zh-cn/"><picture>
-    <source media="(max-width: 960px)" srcset="assets/readme/covers/taiwan-exam-portrait.webp">
-    <img align="left" width="40%" src="assets/readme/covers/taiwan-exam.webp" alt="Taiwan Exam · 浏览模拟试题">
-  </picture></a>
-  <h3><a href="https://github.com/niansia/taiwan-exam">Taiwan Exam</a></h3>
-  <p>让 AI 出学测模拟卷，遮住答案重做一遍，再生成试卷和详解。</p>
-  <p><a href="https://niansia.com/exams/zh-cn/">浏览模拟试题 →</a></p>
-  <br clear="both">
-</div>
-
-### 其他实验
-
-- **[Adversarial Lab](https://github.com/niansia/adversarial-lab)** · 在浏览器里对比普通模型与对抗训练模型的预测。 [在线体验 ↗](https://niansia.com/lab/adversarial/?lang=zh-CN)
-- **[ChromaRecover](https://github.com/niansia/ChromaRecover)** · 在本地找出藏在细微色差里的形状。 [在线体验 ↗](https://niansia.com/lab/chromarecover/?lang=zh-CN)
-- **[KCrashLab](https://github.com/niansia/KCrashLab)** · 模拟 Windows 驱动故障，让每次实验的结果都能独立验证。
+<table>
+<tr>
+<td width="160"><a href="https://niansia.com/p/zerostel/zh-cn/"><img src="assets/readme/projects/zerostel.webp" width="160" alt="Zerostel"></a></td>
+<td><a href="https://niansia.com/p/zerostel/zh-cn/"><b>Zerostel</b></a> · <a href="https://github.com/zerostel/zerostel">源代码</a><br>记录 AI 对代码的修改，改错了就用一条命令恢复。</td>
+</tr>
+<tr>
+<td width="160"><a href="https://niansia.com/lab/lumigrid/?lang=zh-CN"><img src="assets/readme/projects/lumigrid.webp" width="160" alt="LumiGrid"></a></td>
+<td><a href="https://niansia.com/lab/lumigrid/?lang=zh-CN"><b>LumiGrid</b></a> · <a href="https://github.com/niansia/LumiGrid">源代码</a><br>找回夜景暗处的细节，在浏览器里就能对比前后。</td>
+</tr>
+<tr>
+<td width="160"><a href="https://niansia.com/exams/zh-cn/"><img src="assets/readme/projects/taiwan-exam.webp" width="160" alt="Taiwan Exam"></a></td>
+<td><a href="https://niansia.com/exams/zh-cn/"><b>Taiwan Exam</b></a> · <a href="https://github.com/niansia/taiwan-exam">源代码</a><br>让 AI 出学测模拟卷，先遮住答案重做一遍，确认没问题再生成试卷和详解两份 PDF。</td>
+</tr>
+<tr>
+<td width="160"><a href="https://niansia.com/lab/adversarial/?lang=zh-CN"><img src="assets/readme/projects/adversarial-lab.webp" width="160" alt="Adversarial Lab"></a></td>
+<td><a href="https://niansia.com/lab/adversarial/?lang=zh-CN"><b>Adversarial Lab</b></a> · <a href="https://github.com/niansia/adversarial-lab">源代码</a><br>用淡淡的噪声骗过识别数字的模型，再看对抗训练怎么挡。</td>
+</tr>
+<tr>
+<td width="160"><a href="https://niansia.com/lab/chromarecover/?lang=zh-CN"><img src="assets/readme/projects/chromarecover.webp" width="160" alt="ChromaRecover"></a></td>
+<td><a href="https://niansia.com/lab/chromarecover/?lang=zh-CN"><b>ChromaRecover</b></a> · <a href="https://github.com/niansia/ChromaRecover">源代码</a><br>找出藏在细微色差里的形状，图片不会离开你的设备。</td>
+</tr>
+<tr>
+<td width="160"><a href="https://niansia.com/p/kcrashlab/zh-cn/"><img src="assets/readme/projects/kcrashlab.webp" width="160" alt="KCrashLab"></a></td>
+<td><a href="https://niansia.com/p/kcrashlab/zh-cn/"><b>KCrashLab</b></a> · <a href="https://github.com/niansia/KCrashLab">源代码</a><br>模拟 Windows 驱动故障，让每次实验的结果都能独立验证。</td>
+</tr>
+</table>
 
 <p align="right"><a href="https://niansia.com/zh-cn/work/"><strong>全部作品与在线演示 →</strong></a></p>
 
@@ -85,4 +73,4 @@ LumiGrid 结合亮度引导的曲线网格和 NAFNet，在 NTIRE 2025 留出测�
 
 **[niansia930202@gmail.com](mailto:niansia930202@gmail.com)** &nbsp; `(=^･ω･^=)`
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/contact-terminal-dark.svg"><img src="assets/readme/contact-terminal-light.svg" width="100%" alt="终端发出邮件，Yuki 收到新消息后冒出爱心。"></picture>
+<a href="mailto:niansia930202@gmail.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/bricks/contact.webp"><source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/readme/bricks/contact-dark.avif"><source type="image/avif" srcset="assets/readme/bricks/contact-light.avif"><img src="assets/readme/bricks/contact.webp" width="100%" alt="Yuki 和白猫站在写着 HI! 的积木底板上，一封信飞进信箱，爱心一颗颗冒出来。"></picture></a>
