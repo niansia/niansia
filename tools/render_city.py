@@ -55,7 +55,7 @@ LINES = [
 
 LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
 
-# Colours follow tools/readme_hero.html: paper, ink, accent and secondary are the banner's own.
+# Paper, ink, accent and secondary are the colours of the profile's earlier banner.
 THEMES = {
     "dark": {
         "paper": "#14132b", "ink": "#fff4fa", "accent": "#ff92bd", "secondary": "#ddd5fb", "muted": "#a9a2cf",
